@@ -34,7 +34,7 @@ export type MenuProduct = {
 };
 
 export type MenuSection = {
-  id: "tabuas" | "cestas" | "adicionais";
+  id: "tabuas" | "cestas";
   label: string;
   intro: string;
   products: MenuProduct[];
@@ -129,44 +129,6 @@ export const menuSections: MenuSection[] = [
         optionMode: "single",
         image: cesta4,
         imageAlt: "Cesta premium com flores, frutas, queijos, frios e doces",
-      },
-    ],
-  },
-  {
-    id: "adicionais",
-    label: "Adicionais e experiências",
-    intro: "Detalhes para personalizar o presente e experiências sob encomenda.",
-    products: [
-      {
-        id: "adicionais-tabuas",
-        name: "Adicionais para tábuas",
-        description: "Um complemento para deixar a composição ainda mais especial.",
-        composition: ["Vinho: valor a consultar."],
-        imageAlt: "Fotografia específica do adicional para tábuas ainda não disponível",
-      },
-      {
-        id: "adicionais-cestas",
-        name: "Adicionais para cestas",
-        description: "Pequenos gestos que deixam a cesta com a cara de quem vai receber.",
-        options: [
-          { label: "Caneca personalizada", price: "R$ 30,00" },
-          { label: "Flores", price: "R$ 35,00" },
-          { label: "Mel", price: "R$ 8,00" },
-          { label: "Cappuccino", price: "R$ 5,00" },
-        ],
-        optionMode: "multiple",
-        imageAlt: "Fotografia específica dos adicionais para cestas ainda não disponível",
-      },
-      {
-        id: "experiencias-sob-encomenda",
-        name: "Experiências sob encomenda",
-        description: "Montagens pensadas para ocasiões que pedem um cuidado especial.",
-        options: [
-          { label: "Cesta para casal", price: "Sob encomenda" },
-          { label: "Montagem de mesa de frios", price: "Sob encomenda" },
-        ],
-        optionMode: "multiple",
-        imageAlt: "Fotografia específica da experiência sob encomenda ainda não disponível",
       },
     ],
   },

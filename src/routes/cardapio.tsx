@@ -305,12 +305,6 @@ function MenuPage() {
               >
                 Cestas
               </a>
-              <a
-                href="#adicionais"
-                className="text-body-md font-medium text-foreground hover:text-[var(--gold-ink)]"
-              >
-                Adicionais
-              </a>
             </nav>
             <div className="col-start-9 col-end-13 flex flex-col gap-3 text-body-md text-muted-foreground">
               <a

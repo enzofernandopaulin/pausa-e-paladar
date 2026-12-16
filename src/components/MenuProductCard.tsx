@@ -165,7 +165,13 @@ function ProductImage({ product, trigger = false }: { product: MenuProduct; trig
   return content;
 }
 
-export function MenuProductCard({ product, category }: { product: MenuProduct; category: string }) {
+export function MenuProductCard({
+  product,
+  category,
+}: {
+  product: MenuProduct;
+  category?: string;
+}) {
   const [selectedSizeLabel, setSelectedSizeLabel] = useState<string>();
   const [selectedOptionLabels, setSelectedOptionLabels] = useState<string[]>([]);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -252,7 +258,7 @@ export function MenuProductCard({ product, category }: { product: MenuProduct; c
 
           <div className="min-w-0 p-6 sm:p-10">
             <div className="pr-10">
-              <p className="tag text-gold-ink">{category}</p>
+              {category && <p className="tag text-gold-ink">{category}</p>}
               <DialogTitle className="mt-3 text-display-lg font-medium text-foreground">
                 {product.name}
               </DialogTitle>

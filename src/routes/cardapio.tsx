@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useLayoutEffect, useRef } from "react";
-import { ArrowDown, ArrowRight, Instagram, MessageCircle } from "lucide-react";
+import { ArrowDown, Instagram, MessageCircle } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Header } from "@/components/Header";
@@ -16,6 +16,7 @@ if (typeof window !== "undefined") {
 const title = "Nosso Menu — Pausa & Paladar";
 const description =
   "Uma seleção especial de sabores, preparada para transformar momentos em memórias. Tábuas, cestas e experiências artesanais sob encomenda.";
+const allProducts = menuSections.flatMap((section) => section.products);
 
 export const Route = createFileRoute("/cardapio")({
   head: () => ({
@@ -92,7 +93,7 @@ function MenuPage() {
                   </p>
                 </div>
                 <a
-                  href="#tabuas"
+                  href="#produtos"
                   className="mt-10 inline-flex items-center gap-3 font-mono text-body-xs uppercase tracking-[0.14em] text-[var(--gold-ink)] transition-colors hover:text-[var(--primary)]"
                 >
                   Explore nossas coleções <ArrowDown size={15} aria-hidden="true" />
@@ -111,7 +112,7 @@ function MenuPage() {
                       />
                     </div>
                     <figcaption className="mt-3 flex items-center justify-between gap-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[var(--gold-ink)]">
-                      <span>01 — Tábuas artesanais</span>
+                      <span>01 — Seleção artesanal</span>
                       <span aria-hidden="true">↗</span>
                     </figcaption>
                   </figure>
@@ -126,7 +127,7 @@ function MenuPage() {
                       />
                     </div>
                     <figcaption className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[var(--gold-ink)]">
-                      02 — Cestas especiais
+                      02 — Presentes especiais
                     </figcaption>
                   </figure>
 
@@ -149,63 +150,30 @@ function MenuPage() {
           </div>
         </section>
 
-        <nav
-          aria-label="Categorias do menu"
-          className="sticky top-20 z-30 border-y border-[var(--border-subtle)] bg-[var(--background)]/95 backdrop-blur-md"
-        >
-          <div className="section-container overflow-x-auto overscroll-x-contain">
-            <div className="flex w-max min-w-full items-center gap-7 py-3.5 text-body-md sm:py-4">
-              {menuSections.map((section, index) => (
-                <a
-                  key={section.id}
-                  href={`#${section.id}`}
-                  className="group inline-flex items-center gap-2 text-foreground/75 transition-colors hover:text-[var(--gold-ink)]"
-                >
-                  <span className="font-mono text-[0.68rem] text-gold-ink">0{index + 1}</span>
-                  <span>{section.label}</span>
-                </a>
-              ))}
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-premium btn-sm ml-auto"
-              >
-                Encomendar <ArrowRight size={14} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </nav>
-
         <div className="section-container">
-          {menuSections.map((section, index) => (
-            <section
-              key={section.id}
-              data-gsap-menu-section
-              id={section.id}
-              className="scroll-mt-36 border-b border-[var(--border-subtle)] py-24 lg:py-32"
-              aria-labelledby={`${section.id}-title`}
-            >
-              <div className="grid grid-12 gap-section-lg items-start">
-                <div data-gsap-menu-item className="col-start-1 col-end-4 lg:sticky lg:top-40">
-                  <p className="text-body-xs text-gold-ink tracking-wider uppercase">
-                    0{index + 1} / Menu
-                  </p>
-                  <h2 id={`${section.id}-title`} className="text-display-xl mt-4 text-foreground">
-                    {section.label}
-                  </h2>
-                  <p className="mt-5 text-body-md leading-relaxed text-muted-foreground">
-                    {section.intro}
-                  </p>
-                </div>
-                <div className="col-start-4 col-end-13 grid gap-8 xl:gap-10 md:grid-cols-2">
-                  {section.products.map((product) => (
-                    <MenuProductCard key={product.id} product={product} category={section.label} />
-                  ))}
-                </div>
+          <section
+            data-gsap-menu-section
+            id="produtos"
+            className="scroll-mt-8 border-b border-[var(--border-subtle)] py-24 lg:py-32"
+            aria-labelledby="products-title"
+          >
+            <div className="grid grid-12 gap-section-lg items-start">
+              <div data-gsap-menu-item className="col-start-1 col-end-4 lg:sticky lg:top-40">
+                <p className="text-body-xs text-gold-ink tracking-wider uppercase">Nosso menu</p>
+                <h2 id="products-title" className="text-display-xl mt-4 text-foreground">
+                  Confira nossos principais produtos.
+                </h2>
+                <p className="mt-5 text-body-md leading-relaxed text-muted-foreground">
+                  Escolha seus favoritos e monte o momento perfeito para celebrar.
+                </p>
               </div>
-            </section>
-          ))}
+              <div className="col-start-4 col-end-13 grid gap-8 xl:gap-10 md:grid-cols-2">
+                {allProducts.map((product) => (
+                  <MenuProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </div>
+          </section>
 
           <section className="py-20 lg:py-28" aria-labelledby="size-guide-title">
             <div className="grid grid-12 gap-section-lg items-start">
@@ -294,16 +262,10 @@ function MenuPage() {
                 Início
               </a>
               <a
-                href="#tabuas"
+                href="#produtos"
                 className="text-body-md font-medium text-foreground hover:text-[var(--gold-ink)]"
               >
-                Tábuas
-              </a>
-              <a
-                href="#cestas"
-                className="text-body-md font-medium text-foreground hover:text-[var(--gold-ink)]"
-              >
-                Cestas
+                Produtos
               </a>
             </nav>
             <div className="col-start-9 col-end-13 flex flex-col gap-3 text-body-md text-muted-foreground">

@@ -39,23 +39,23 @@
 
 :root {
   --radius: 1.25rem;
-  --background: oklch(0.882 0.034 72);
-  --foreground: oklch(0.32 0.06 130); /* green-ink */
-  --primary: oklch(0.33 0.055 128); /* #293E1B */
-  --primary-foreground: oklch(0.95 0.025 80);
-  --gold: oklch(0.68 0.12 75); /* #C99529 */
-  --gold-ink: oklch(0.48 0.1 75);
-  --gold-soft: oklch(0.82 0.1 82);
-  --terracotta: oklch(0.6 0.12 45);
-  --sage: oklch(0.76 0.04 135);
-  --paper: oklch(0.93 0.022 78);
-  --muted-foreground: oklch(0.42 0.04 120);
-  --border: oklch(0.33 0.06 130 / 18%);
-  --border-subtle: oklch(0.33 0.06 130 / 0.08);
-  --border-emphasis: oklch(0.33 0.06 130 / 0.25);
+  --background: #E8D7C1;
+  --foreground: #263D1A;
+  --primary: #263D1A;
+  --primary-foreground: #F8F3EA;
+  --gold: #C99725;
+  --gold-ink: #76540F;
+  --gold-soft: #E7C878;
+  --terracotta: #806018;
+  --sage: #B7B99B;
+  --paper: #F5EBDD;
+  --muted-foreground: #625D4D;
+  --border: rgb(38 61 26 / 18%);
+  --border-subtle: rgb(38 61 26 / 10%);
+  --border-emphasis: rgb(38 61 26 / 24%);
   --surface: var(--background);
-  --surface-elevated: oklch(0.92 0.03 75);
-  --surface-subtle: oklch(0.96 0.02 80);
+  --surface-elevated: #F0E3D2;
+  --surface-subtle: #F7F0E6;
   --elevation-1: 0 1px 2px 0 oklch(0.33 0.06 130 / 0.05), 0 1px 3px 1px oklch(0.33 0.06 130 / 0.03);
   --elevation-2:
     0 4px 6px -1px oklch(0.33 0.06 130 / 0.07), 0 2px 4px -2px oklch(0.33 0.06 130 / 0.04);
@@ -623,4 +623,85 @@
     width: max-content;
     max-width: none;
   }
+}
+
+
+/* Pausa & Paladar — acabamento visual alinhado à paleta da marca. */
+:root {
+  --elevation-1: 0 2px 8px rgb(38 61 26 / 5%);
+  --elevation-2: 0 8px 22px rgb(38 61 26 / 8%);
+  --elevation-3: 0 16px 36px rgb(38 61 26 / 12%);
+  --elevation-4: 0 24px 52px rgb(38 61 26 / 14%);
+  --elevation-5: 0 32px 72px rgb(38 61 26 / 16%);
+  --section-padding-y: clamp(4.5rem, 8vw, 8rem);
+  --image-radius: clamp(1.1rem, 2vw, 1.75rem);
+}
+
+html { scroll-padding-top: 6rem; }
+body { -webkit-font-smoothing: antialiased; }
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 400; }
+
+header.sticky {
+  border-color: rgb(38 61 26 / 12%);
+  background: rgb(232 215 193 / 94%);
+  box-shadow: 0 4px 18px rgb(38 61 26 / 4%);
+}
+header.sticky .section-container { min-height: 5.25rem; }
+header.sticky nav a:not(.btn) { letter-spacing: .005em; }
+header.sticky nav a:not(.btn):hover { color: var(--gold-ink); }
+
+.btn {
+  letter-spacing: .005em;
+  transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+.btn-premium {
+  background: var(--primary);
+  color: #FBF7EF;
+  box-shadow: 0 7px 18px rgb(38 61 26 / 15%);
+}
+.btn-premium:hover {
+  background: #344F25;
+  box-shadow: 0 12px 26px rgb(38 61 26 / 20%);
+  transform: translateY(-2px);
+}
+.btn-premium-outline {
+  border-color: rgb(38 61 26 / 48%);
+}
+.btn-premium-outline:hover { background: var(--primary); color: #FBF7EF; }
+
+section[id], main section { scroll-margin-top: 6rem; }
+section.section-py > .section-container { position: relative; }
+.text-gold-ink { color: var(--gold-ink); }
+.bg-\[var\(--surface-subtle\)\] { background-color: var(--surface-subtle); }
+
+#menu .gsap-flip-card,
+#menu [class*="flip"] { border-radius: var(--image-radius); }
+#personalizacao dl > div,
+#encomendas .section-container .grid > div {
+  box-shadow: var(--elevation-1);
+}
+#personalizacao dl > div { transition: transform 220ms ease, box-shadow 220ms ease; }
+#personalizacao dl > div:hover { transform: translateY(-4px); box-shadow: var(--elevation-3); }
+
+#historia, #diferenciais, [aria-label="Depoimentos"] {
+  background-color: var(--surface-subtle);
+}
+#cta-final { background: var(--primary); }
+#cta-final .btn { box-shadow: 0 8px 22px rgb(0 0 0 / 12%); }
+
+img { image-rendering: auto; }
+a { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--gold); color: var(--primary); }
+
+@media (max-width: 767px) {
+  :root { --section-padding-y: 4.25rem; --container-padding: 1.15rem; }
+  header.sticky .section-container { min-height: 4.5rem; }
+  header.sticky .section-container > a img { max-height: 3.1rem; max-width: 11rem; }
+  .btn-lg { min-height: 3.25rem; padding-inline: 1.35rem; font-size: 1rem; }
+  #personalizacao dl { margin-top: 1.5rem; }
+  #personalizacao dl > div { padding: 1rem; }
+  #cta-final { padding-block: 4.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, #personalizacao dl > div { transition: none; }
 }
